@@ -27,14 +27,14 @@
 <section class="screen hidden" id="game">
 <div class="game-layout">
 <article class="scene-card">
-<div><div class="scene-head"><span class="chapter" id="chapter">РОЗДІЛ I · ФОЄ</span><span class="chapter" id="counter">01 / 03</span></div><div class="progress"><span id="progress" style="width:33%"></span></div>
+<div><div class="scene-head"><span class="chapter" id="chapter">РОЗДІЛ I · ВЕСТИБЮЛЬ</span><span class="chapter" id="counter">01 / 03</span></div><div class="progress"><span id="progress" style="width:33%"></span></div>
 <h2 class="scene-title" id="sceneTitle"></h2><p class="scene-copy" id="sceneCopy"></p>
 <div class="puzzle"><div class="puzzle-label" id="puzzleLabel">ЗАГАДКА</div><div id="question"></div><div class="choices" id="choices"></div><div class="feedback" id="feedback" aria-live="polite"></div></div></div>
 <div class="bottom-actions"><button class="hint-btn" id="hint">Потрібна підказка?</button><span class="chapter" id="points">ЗНАЙДЕНО ПІДКАЗОК · 0</span></div>
 </article>
 <aside class="side">
 <div class="clue-card"><h3>Нотатки режисера</h3><p id="note">Кожна велика вистава починається із загадки. Будь уважним — театр усе пам’ятає.</p><div class="inventory" id="inventory"><span class="item">Поки що порожньо</span></div></div>
-<div class="poster"><div class="small">ВЕЛИКИЙ ОРФЕЙ PRESENTS</div><div class="rule"></div><div class="poster-title">МАСКАРАД<br>ПІД<br>МІСЯЦЕМ</div><div class="rule"></div><div class="poster-date">ЛИШЕ ОДИН ВЕЧІР · 21:00</div><div class="small" style="margin-top:13px">ЗАПРОШЕННЯ НА ОДНУ ОСОБУ</div></div>
+<div class="poster"><div class="small">ТЕАТР «ВЕЛИКИЙ ОРФЕЙ» ПРЕДСТАВЛЯЄ</div><div class="rule"></div><div class="poster-title">МАСКАРАД<br>ПІД<br>МІСЯЦЕМ</div><div class="rule"></div><div class="poster-date">ЛИШЕ ОДИН ВЕЧІР · 21:00</div><div class="small" style="margin-top:13px">ЗАПРОШЕННЯ НА ОДНУ ОСОБУ</div></div>
 </aside></div>
 </section>
 <section class="screen result hidden" id="ending">
@@ -42,12 +42,12 @@
 <div class="ornament">✦</div><div class="score" id="finalScore">3 / 3</div><h2 id="endingTitle">Історія, яку варто пам’ятати</h2><p id="endingCopy"></p><button class="btn" id="again">Зіграти ще раз</button>
 </section>
 </main>
-<footer class="footer">ВЕЛИКИЙ ОРФЕЙ · EST. 1897 &nbsp; ✦ &nbsp; EVERY CURTAIN HIDES A STORY</footer>
+<footer class="footer">ТЕАТР «ВЕЛИКИЙ ОРФЕЙ» · ЗАСНОВАНО 1897 РОКУ &nbsp; ✦ &nbsp; ЗА КОЖНОЮ ЗАВІСОЮ — ІСТОРІЯ</footer>
 </div>
 <div class="modal-backdrop hidden" id="hintModal"><div class="modal"><div class="eyebrow">Тихий шепіт за лаштунками</div><h3>Підказка режисера</h3><p id="hintText"></p><button class="btn secondary" id="closeHint">Повернутися до загадки</button></div></div>
 <script>
 const chapters=[
-{label:"РОЗДІЛ I · ФОЄ",title:"Афіша, якої не мало бути",copy:"Пил танцює в промені самотньої лампи. На стійці адміністратора лежить свіжа афіша, хоча театр зачинений уже двадцять років. Під назвою надруковано три слова: «Початок сховано у світлі». На звороті — ряд літер.",puzzle:"На старому склі написано слово навпаки: АНІСАВ. Прочитай його у дзеркалі. Що це за слово?",answers:["СЦЕНА","ЗАВІСА","ТЕАТР","АНТРАКТ"],correct:1,hint:"Це те, що підіймається перед початком вистави.",note:"Годинник у фоє зупинився на 21:00. На афіші вказана та сама дата, коли театр зачинився.",item:"Срібний квиток",success:"Правильно! У дзеркалі відкривається слово «ЗАВІСА». З-за рами випадає срібний квиток."},
+{label:"РОЗДІЛ I · ФОЄ",title:"Афіша, якої не мало бути",copy:"Пил танцює в промені самотньої лампи. На стійці адміністратора лежить свіжа афіша, хоча театр зачинений уже двадцять років. Під назвою надруковано три слова: «Початок сховано у світлі». На звороті — ряд літер.",puzzle:"На старому склі написано слово навпаки: АСІВАЗ. Прочитай його у дзеркалі. Що це за слово?",answers:["СЦЕНА","ЗАВІСА","ТЕАТР","АНТРАКТ"],correct:1,hint:"Це те, що підіймається перед початком вистави.",note:"Годинник у вестибюлі зупинився на 21:00. На афіші вказана та сама дата, коли театр зачинився.",item:"Срібний квиток",success:"Правильно! У дзеркалі відкривається слово «ЗАВІСА». З-за рами випадає срібний квиток."},
 {label:"РОЗДІЛ II · ГРИМЕРКА",title:"Остання записка актора",copy:"Срібний квиток відчиняє гримерку. Під запиленими дзеркалами висять костюми. У кишені сценічного пальта захована записка: «Я говорив після дзвінка, але до оплесків. Моя сцена остання, хоч я вийшов першим». На столику лежать чотири картки.",puzzle:"Яка подія відбувається останньою під час вистави?",answers:["Глядачі займають місця","Підіймається завіса","Актори виходять на уклін","Оркестр налаштовує інструменти"],correct:2,hint:"Подумай, що роблять актори після завершення вистави, коли глядачі аплодують.",note:"У записці згадано три дзвінки: для глядачів, для початку вистави та перед фінальним уклоном.",item:"Записка актора",success:"Саме так! Після фінальної сцени актори виходять на уклін. За дзеркалом ти знаходиш записку."},
 {label:"РОЗДІЛ III · СЦЕНА",title:"Остання прем’єра",copy:"Вузький коридор веде на сцену. Під прожектором стоїть стара музична скринька. На кришці загадка: «У мене є циферблат, але немає очей. Є стрілки, але я не плескаю в долоні. Я підказую трупі, коли має початися історія». Під скринькою чекає останній замок.",puzzle:"Що є відповіддю на загадку музичної скриньки?",answers:["Маска","Годинник","Портрет","Прожектор"],correct:1,hint:"Він має циферблат і стрілки та відмірює час.",note:"Зупинений годинник у фоє, афіша з часом 21:00 і три дзвінки — усе вказує на час.",item:"Останній ключ",success:"Годинник клацає й відчиняється. Усередині — останній ключ і лист до глядачів останньої вистави."}
 ];
