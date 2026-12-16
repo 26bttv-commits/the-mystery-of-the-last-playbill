@@ -16,7 +16,7 @@ main{width:min(1200px,96vw);margin:22px auto}.hero{text-align:center;padding:30p
 <div class="stage" id="stage"><svg class="backdrop" id="backdrop" viewBox="0 0 1000 562" preserveAspectRatio="xMidYMid slice"></svg><div class="stagecaption" id="caption">ЖИТОМИРСЬКИЙ ТЕАТР · ФОЄ</div>
 <svg class="sprite marta" id="marta" viewBox="0 0 150 280" aria-label="Марта"><use href="#martaArt"/></svg><svg class="sprite npc" id="npc" viewBox="0 0 150 280"><use id="npcuse" href="#levkoArt"/></svg><svg class="sprite cat hidden" id="cat" viewBox="0 0 150 140"><use href="#catArt"/></svg><button class="hotspot" id="hotspot">✦ Оглянути</button></div>
 <div class="dialogue"><div class="portrait"><svg viewBox="0 0 150 150" width="100%" height="100%"><use id="portraituse" href="#martaArt"/></svg></div><div><div class="sayname" id="sayname">Марта</div><div class="saytext" id="saytext">Треба з’ясувати, куди поділася афіша.</div><div class="choices" id="choices"></div></div></div>
-<div class="gamebottom"><div><div class="task" id="task"><b>Завдання:</b> поговори з Левком.<div class="choices"><button class="choice" id="inventorybtn">🎒 Докази</button><button class="choice" id="clubbtn">🎟️ Бонус-клуб</button></div></div><div class="controls"><button class="ctrl" data-key="left">◀</button><button class="ctrl" data-key="right">▶</button><button class="ctrl" id="action">E</button></div></div>
+<div class="gamebottom"><div><div class="task" id="task"><b>Завдання:</b> поговори з Левком.</div><div class="choices"><button class="choice" id="inventorybtn">🎒 Докази</button><button class="choice" id="clubbtn">🎟️ Бонус-клуб</button></div></div><div class="controls"><button class="ctrl" data-key="left">◀</button><button class="ctrl" data-key="right">▶</button><button class="ctrl" id="action">E</button></div></div>
 <div class="notice" id="notice">Підказка: жовті позначки на сцені — місця, з якими можна взаємодіяти.</div>
 <div class="panel hidden" id="inventory"><h3>🎒 Зібрані докази</h3><p id="items">Поки що порожньо.</p></div>
 <div class="panel hidden" id="club"><h3>🎟️ Театральний клуб</h3><p>За проходження квесту ти накопичуєш бали. У майбутньому театр зможе обмінювати їх на знижки на квитки, напої чи частування. Реальні пропозиції та правила використання має затвердити адміністрація театру.</p></div>
@@ -56,6 +56,19 @@ main{width:min(1200px,96vw);margin:22px auto}.hero{text-align:center;padding:30p
 <path d="M69 116l7 14 8-14" fill="#d32d31"/>
 <path d="M29 126l-10 63 18-6 12-47M119 125l12 61-17-5-13-46" fill="#211c25"/>
 </g>
+<g id="orestArt">
+<ellipse cx="75" cy="270" rx="42" ry="8" fill="#160e11" opacity=".5"/>
+<path d="M48 205h23v55H48zM81 205h22v55H81z" fill="#c8a18a"/><path d="M40 245h36v24H40zM78 245h36v24H78z" fill="#21171a"/>
+<path d="M30 128q45-20 90 0l23 112q-67 24-136 0z" fill="#54232e" stroke="#24151b" stroke-width="5"/>
+<path d="M56 128l19 30 19-30-19 12z" fill="#f0e6dc"/><path d="M70 140h12l-6 38z" fill="#d2a55e"/>
+<path d="M38 56q-4-48 37-52 48-1 57 47l-12 58H38z" fill="#e0d5ca" stroke="#51413b" stroke-width="5"/>
+<ellipse cx="76" cy="82" rx="38" ry="43" fill="#e9bfa9" stroke="#51413b" stroke-width="4"/>
+<path d="M39 65q0-51 39-55 43 0 54 43l-24-15-18 13-13-18-17 25z" fill="#d8d2c9"/>
+<circle cx="62" cy="85" r="13" fill="none" stroke="#51413b" stroke-width="4"/><circle cx="91" cy="85" r="13" fill="none" stroke="#51413b" stroke-width="4"/><path d="M75 85h4" stroke="#51413b" stroke-width="4"/>
+<path d="M68 112q9 7 18 0" fill="none" stroke="#95565a" stroke-width="3"/>
+<path d="M35 125q-18 33-17 68l19 7 17-53M115 125q20 30 18 66l-20 9-15-53" fill="#54232e"/>
+<path d="M119 147q25-17 29-35" stroke="#d5b17a" stroke-width="7" fill="none"/><rect x="135" y="102" width="8" height="36" rx="3" fill="#e4c28b"/>
+</g>
 <g id="olenaArt">
 <ellipse cx="75" cy="270" rx="42" ry="8" fill="#160e11" opacity=".5"/><path d="M48 205h23v55H48zM82 205h22v55H82z" fill="#e6a18f"/><path d="M41 244h36v24H41zM77 244h37v24H77z" fill="#26151b"/>
 <path d="M30 133q45-24 90 0l22 103q-66 36-134 0z" fill="#a92732" stroke="#541c24" stroke-width="5"/><path d="M42 145q33 28 66 0l-8 37-25 15-25-15z" fill="#f1d4c5"/><path d="M45 119q-21-25-5-70 15-42 59-34 48 9 51 66 1 45-23 61l-13-32H46z" fill="#6b332b" stroke="#32191c" stroke-width="5"/><ellipse cx="76" cy="82" rx="38" ry="44" fill="#f3c2ad" stroke="#482326" stroke-width="4"/><path d="M39 67q3-60 56-54 39 5 43 53l-23-18-17 20-10-27-18 25-19-8z" fill="#6b332b"/><ellipse cx="62" cy="85" rx="6" ry="9" fill="#57202a"/><ellipse cx="91" cy="85" rx="6" ry="9" fill="#57202a"/><path d="M66 109q10 8 19 0" stroke="#9b5559" fill="none" stroke-width="3"/><path d="M25 53q-5-24 17-34 17 26 35 25-17 26-52 9M111 40q24-30 38-8-1 28-30 31" fill="#b42c37"/><path d="M48 131q-9 15-18 47M104 131q12 14 21 48" stroke="#a92732" stroke-width="14"/>
@@ -68,7 +81,7 @@ const chapters=[
 {room:'Театральне фоє',caption:'ФОЄ · МІСЦЕ ЗУСТРІЧЕЙ',npc:'Левко',art:'#levkoArt',x:69,object:'Зім’ятий клаптик',task:'Поговори з Левком і оглянь старе крісло.',intro:'Марта, добре, що ти прийшла! Афіша зникла з архіву, але на підлозі лишився клаптик паперу. Я не став його чіпати — раптом це підказка.',objectText:'На клаптику написано: «Там, де актори дивляться собі в очі, шукай наступний слід». Схоже, це гримерка.',npcX:70,objX:27,background:0},
 {room:'Гримерка зірок',caption:'ГРИМЕРКА · ДЗЕРКАЛА Й КОСТЮМИ',npc:'Олена',art:'#olenaArt',x:76,object:'Червона стрічка',task:'Допоможи Олені підібрати потрібну стрічку.',intro:'Ой, якраз вчасно! Я готувала костюм до прем’єри й знайшла записку: «Не золото й не срібло — колір завіси підкаже шлях». Який колір потрібен?',objectText:'Червона стрічка має на звороті маленьку позначку — намальовану котячу лапку. Хтось залишив її біля реквізиту!',npcX:74,objX:25,background:1},
 {room:'За лаштунками',caption:'ЗАКУЛІССЯ · СВІТ РЕКВІЗИТУ',npc:'Суфлер',art:'#catArt',x:68,object:'Ключ від реквізиторської',task:'Знайди ключ, який сховав театральний кіт.',intro:'Мяу! Я не крав афішу. Я знайшов ключ і сховав його, бо він дзвенів під час вистави. Але спершу відгадай: що має голос, але не має рота, і повторює слова акторів?',objectText:'Ключ знайдено! На бирці написано: «Реквізиторська». Там зберігають старі декорації та архівні речі.',npcX:68,objX:85,background:2},
-{room:'Велика сцена',caption:'СЦЕНА · ЧАС ФІНАЛУ',npc:'Пан Орест',art:'#levkoArt',x:78,object:'Справжня афіша',task:'Знайди архівну скриньку та поверни афішу.',intro:'Я знав, що ви докопаєтеся до правди. Афішу не викрали — я сховав її для маленького квесту до відкриття сезону. Але скринька має код: скільки підказок ви зібрали?',objectText:'У скриньці — оригінальна афіша та лист від театру. Ви розгадали загадку й урятували прем’єру!',npcX:78,objX:48,background:3}
+{room:'Велика сцена',caption:'СЦЕНА · ЧАС ФІНАЛУ',npc:'Пан Орест',art:'#orestArt',x:78,object:'Справжня афіша',task:'Знайди архівну скриньку та поверни афішу.',intro:'Я знав, що ви докопаєтеся до правди. Афішу не викрали — я сховав її для маленького квесту до відкриття сезону. Але скринька має код: скільки підказок ви зібрали?',objectText:'У скриньці — оригінальна афіша та лист від театру. Ви розгадали загадку й урятували прем’єру!',npcX:78,objX:48,background:3}
 ];
 let room=0,x=15,points=0,found=[],talked=false,objectDone=false,canMove=true,dialogState='intro',keys={left:false,right:false};
 const defs={
