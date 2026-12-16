@@ -1,102 +1,96 @@
-<!DOCTYPE html>
-<html lang="uk">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#170e20">
-<title>Таємниця останньої афіші — 2D пригода</title>
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#100d0c"><title>Таємниця останньої афіші | Театр ім. І. Кочерги</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Marcellus&display=swap');
-:root{--gold:#f4c66a;--ink:#171313;--cream:#f5eee5;--red:#d9362c;--green:#91b77d}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 18% 20%,#3b1715,#0b0a09 58%);color:var(--cream);font-family:Nunito,sans-serif;min-height:100vh}
-header{display:flex;justify-content:space-between;align-items:center;padding:12px clamp(12px,4vw,44px);border-bottom:1px solid #ffffff20;background:#090807f2;position:relative;gap:10px;flex-wrap:wrap}
-.brand{font:18px Marcellus,serif;color:#f3eee6;letter-spacing:.04em;border-left:3px solid var(--green);padding-left:12px}.brand:after{content:'ОФІЦІЙНА АФІША ТА КВИТКИ';display:block;font:10px Nunito,sans-serif;color:var(--green);letter-spacing:.13em;margin-top:3px}.stats{display:flex;gap:10px;flex-wrap:wrap}.pill{background:#ffffff0d;border:1px solid #ffffff28;border-radius:30px;padding:7px 13px;font-size:13px}.pill:first-child{border-color:#91b77d66}
-main{width:min(1100px,96vw);margin:22px auto 30px}.intro{text-align:center;padding:36px 16px 22px}.intro h1{font:clamp(30px,6vw,58px) Georgia,serif;color:#f4eee6;margin:8px}.intro p{max-width:700px;margin:12px auto 20px;line-height:1.7;color:#e8d7d7}.goldbtn{border:0;border-radius:12px;background:linear-gradient(135deg,#ed493b,#c92e26);color:#fff7ed;font-weight:900;padding:13px 24px;cursor:pointer;box-shadow:0 5px 18px #d9362c44;transition:.15s;text-transform:uppercase;letter-spacing:.04em}.goldbtn:hover{transform:translateY(-2px)}.gamebox{background:#141110;border:1px solid #77614c;border-radius:18px;padding:12px;box-shadow:0 22px 60px #0008;position:relative}.gamebox:before{content:'';display:block;height:8px;margin:-12px -12px 12px;border-radius:16px 16px 0 0;background:repeating-linear-gradient(90deg,#91b77d 0 12px,#f5eee5 12px 24px,#d9362c 24px 36px,#f1c94a 36px 48px)}.hud{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;padding:4px 6px 12px}.roomname{font:20px Marcellus,serif;color:var(--gold)}.help{font-size:12px;color:#cbb9c9}canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#281c32;border-radius:12px;border:1px solid #ffffff22;image-rendering:pixelated;touch-action:none}.below{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 5px 2px}.quest{font-size:14px;line-height:1.5;color:#f3e3c8}.quest b{color:var(--gold)}.controls{display:flex;gap:7px;align-items:center}.ctrl{width:42px;height:42px;border-radius:12px;border:1px solid #ffd47777;background:#ffffff13;color:white;font-size:18px;touch-action:none}.ctrl:active{background:#d59a4b}.dialog{position:fixed;inset:0;background:#09060bc9;display:grid;place-items:center;padding:18px;z-index:5}.dialogcard{width:min(520px,96vw);background:linear-gradient(145deg,#351b1a,#171313);border:2px solid var(--gold);border-radius:18px;padding:24px;box-shadow:0 20px 80px #000b}.dialogcard h2{font:26px Marcellus,serif;color:var(--gold);margin:0 0 10px}.dialogcard p{line-height:1.7;color:#f5e6d8}.dialogcard .goldbtn{margin-top:8px}.hidden{display:none!important}.reward{text-align:center}.reward .medal{font-size:60px}.reward h2{font:32px Marcellus,serif;color:var(--gold)}
-.coupon-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:720px;margin:22px auto}
-.coupon{background:linear-gradient(135deg,#fff0ca,#e7b96d);color:#38212b;border:2px dashed #8d5739;border-radius:14px;padding:15px 10px;box-shadow:0 6px 18px #0004}
-.coupon-icon{font-size:30px;margin-bottom:5px}.coupon b{display:block;font-size:14px}.coupon small{display:block;margin-top:7px;font-weight:900;letter-spacing:.05em;color:#7d3d32}
-.coupon-note{font-size:11px!important;color:#cbb9c9!important;max-width:650px;margin:12px auto 20px!important}
-@media(max-width:500px){.coupon-grid{grid-template-columns:1fr}}footer{text-align:center;color:#b8a2b7;font-size:12px;padding:0 15px 22px}
-@media(max-width:620px){main{margin:10px auto}.gamebox{padding:7px}.below{grid-template-columns:1fr}.controls{justify-content:center}.brand{font-size:16px}.help{width:100%}.intro{padding-top:22px}}
-</style>
-</head>
-<body>
-<header><div class="brand">ЖИТОМИРСЬКИЙ ТЕАТР ІМ. І. КОЧЕРГИ</div><div class="stats"><span class="pill">⭐ Зірки: <b id="stars">0</b>/4</span><span class="pill">🎭 Маски: <b id="masks">0</b></span><span class="pill" id="progress">Розділ 1 із 4</span></div></header>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Playfair+Display:wght@700;900&display=swap');
+:root{--bg:#100d0c;--panel:#191413;--cream:#f5e9d5;--gold:#e8bd70;--red:#d93d32;--green:#91b77d;--line:#755d49}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#3a1715 0,#100d0c 55%);color:var(--cream);font-family:Nunito,Arial,sans-serif;min-height:100vh}
+header{background:#090807;border-bottom:1px solid #49372c;padding:12px max(16px,calc((100vw - 1200px)/2));display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}.brand{font:700 17px 'Playfair Display';border-left:3px solid var(--green);padding-left:12px}.brand small{display:block;color:var(--green);font:700 10px Nunito;letter-spacing:2px;margin-top:3px}.stats{display:flex;gap:8px;flex-wrap:wrap}.pill{border:1px solid #5d4939;background:#1a1512;padding:7px 12px;border-radius:30px;font-size:13px}
+main{width:min(1160px,96vw);margin:24px auto}.intro{text-align:center;padding:40px 15px 28px}.intro .eyebrow{color:var(--green);letter-spacing:3px;font-size:11px;font-weight:900}.intro h1{font:900 clamp(32px,6vw,62px) 'Playfair Display';margin:12px 0;color:#f6eee4;line-height:1.06}.intro h1 em{color:var(--red);font-style:normal}.intro p{max-width:720px;line-height:1.7;color:#d8c8b7;margin:12px auto 24px}.btn{background:linear-gradient(135deg,#ed5143,#c92d27);color:white;border:0;border-radius:12px;padding:13px 22px;font-weight:900;letter-spacing:.5px;cursor:pointer;box-shadow:0 5px 18px #c92d2740}.btn.secondary{background:#191513;border:1px solid var(--gold);color:var(--gold);box-shadow:none}.btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.hidden{display:none!important}.game{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:0 22px 60px #0008}.trim{height:8px;margin:-12px -12px 12px;border-radius:18px 18px 0 0;background:repeating-linear-gradient(90deg,#91b77d 0 12px,#eee5d8 12px 24px,#d93d32 24px 36px,#e8bd70 36px 48px)}.gamehead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:4px 6px 12px}.room{font:700 21px 'Playfair Display';color:var(--gold)}.hint{font-size:12px;color:#b9a99c}canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;border:1px solid #72543d;background:#291d26;touch-action:none}.gamefoot{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:12px 5px 2px}.task{font-size:14px;line-height:1.5}.task b{color:var(--gold)}.controls{display:flex;gap:7px}.ctrl{width:44px;height:42px;border-radius:11px;border:1px solid #826847;background:#241c19;color:white;font-size:18px;touch-action:none}.ctrl:active{background:#725035}.sideactions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.dialog{position:fixed;inset:0;background:#080606d9;display:grid;place-items:center;padding:18px;z-index:10}.dialogcard{width:min(540px,96vw);background:linear-gradient(145deg,#3b201d,#171211);border:2px solid var(--gold);border-radius:18px;padding:24px;box-shadow:0 20px 80px #000}.dialogcard h2{font:700 27px 'Playfair Display';color:var(--gold);margin:0 0 10px}.dialogcard p{line-height:1.7;color:#f3e4d2}.dialogcard .btn{margin-top:10px}.rewardgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:20px auto;max-width:760px}.rewardcard{background:linear-gradient(140deg,#f7e8c8,#d8b77b);color:#3b2520;border:2px dashed #956c43;border-radius:14px;padding:15px;text-align:left}.rewardcard strong{display:block}.rewardcard small{display:block;margin-top:6px}.note{font-size:11px;color:#bba99a;max-width:680px;margin:15px auto}.ending{text-align:center;padding:35px 10px}.ending h2{font:900 38px 'Playfair Display';color:var(--gold)}.ending .big{font-size:60px}
+footer{text-align:center;color:#9d8d82;font-size:12px;padding:8px 15px 24px}
+@media(max-width:620px){main{margin:10px auto}.game{padding:7px}.gamefoot{grid-template-columns:1fr}.controls{justify-content:center}.hint{width:100%}.intro{padding-top:22px}.rewardgrid{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="brand">ЖИТОМИРСЬКИЙ ТЕАТР ІМ. І. КОЧЕРГИ<small>ОФІЦІЙНА АФІША ТА КВИТКИ</small></div><div class="stats"><span class="pill">🪙 Монети: <b id="coins">0</b></span><span class="pill">⭐ Зірки: <b id="stars">0</b>/4</span><span class="pill" id="chapter">Розділ 1/4</span></div></header>
 <main>
-<section class="intro" id="welcome"><div style="font-size:42px">🎭✨</div><h1>Таємниця останньої афіші</h1><p>У Житомирському театрі ім. І. Кочерги зникла остання афіша загадкової вистави! Допоможи Марті та Левку дослідити театр, розгадати таємниці за лаштунками й повернути афішу на місце.</p><button class="goldbtn" id="play">Почати пригоду</button><p style="font-size:12px">Керування: ← → або A / D — рух, E або ПРОБІЛ — взаємодія.</p></section>
-<section class="gamebox hidden" id="game">
-<div class="hud"><div class="roomname" id="roomname">Фоє театру</div><div class="help">Рухайся та підійди до персонажа або предмета. Натисни E.</div></div>
-<canvas id="world" width="960" height="540" aria-label="2D ігрова сцена"></canvas>
-<div class="below"><div class="quest" id="quest"><b>Завдання:</b> поговори із Суфлером і знайди загублений квиток.</div><div class="controls"><button class="ctrl" data-key="left" aria-label="Ліворуч">◀</button><button class="ctrl" data-key="right" aria-label="Праворуч">▶</button><button class="ctrl" data-key="interact" aria-label="Взаємодія">E</button></div></div>
-</section>
-<section class="intro hidden reward" id="ending"><div class="medal">🏆🎭✨</div><h2>Таємницю розкрито!</h2><p id="endcopy">Ти знайшла всі сторінки сценарію!</p><p style="font-size:24px">⭐⭐⭐⭐</p><p>Твої бали відкривають доступ до клубу глядачів.</p>
-<div class="coupon-grid">
-<div class="coupon"><div class="coupon-icon">🎟️</div><b>Знижка на квитки</b><small>Бонус за проходження рівнів</small></div>
-<div class="coupon"><div class="coupon-icon">🥤</div><b>Напій у театральному буфеті</b><small>Можлива бонусна пропозиція</small></div>
-<div class="coupon"><div class="coupon-icon">🍰</div><b>Частування для глядачів</b><small>Можлива бонусна пропозиція</small></div>
-<div class="coupon"><div class="coupon-icon">🎭</div><b>Спеціальні пропозиції театру</b><small>Бонуси для учасників гри</small></div>
-</div>
-<p class="coupon-note">Це концепція винагород, а не чинні купони. Розмір знижок, перелік подарунків і правила використання має затвердити театр. Жоден промокод не є активним, доки театр його не підключить.</p>
-<button class="goldbtn" id="replay">Зіграти ще раз</button></section>
-</main>
-<footer>Кожна пригода — це вистава, у якій головна роль належить тобі. ✦</footer>
-<div class="dialog hidden" id="dialog"><div class="dialogcard"><h2 id="dlgtitle">Персонаж</h2><p id="dlgtext"></p><button class="goldbtn" id="dlgok">Продовжити</button></div></div>
+<section class="intro" id="welcome"><div class="eyebrow">ІНТЕРАКТИВНА ТЕАТРАЛЬНА ПРИГОДА</div><h1>Таємниця <em>останньої афіші</em></h1><p>У театрі зникла афіша особливої вистави. Марта й Левко вирушають на пошуки: зазирнуть у фоє, гримерку, закулісся та на велику сцену. Допоможи їм розгадати загадки, знайти предмети й відкрити бонуси театрального клубу!</p><button class="btn" id="start">ПОЧАТИ ПРИГОДУ　▶</button><p style="font-size:12px">Керування: ← → або A / D — рух · E / ПРОБІЛ — дія · На телефоні — кнопки під грою.</p></section>
+<section class="game hidden" id="game"><div class="trim"></div><div class="gamehead"><div class="room" id="room">Театральне фоє</div><div class="hint">Підійди до героя або предмета та натисни E</div></div><canvas id="scene" width="1000" height="562" aria-label="Ігрова сцена театру"></canvas><div class="gamefoot"><div><div class="task" id="task"><b>Завдання:</b> поговори з Левком і знайди загублену афішу.</div><div class="sideactions"><button class="btn secondary" id="inventory">🎒 Інвентар</button><button class="btn secondary" id="shop">🎟️ Бонус-клуб</button></div></div><div class="controls"><button class="ctrl" data-k="left">◀</button><button class="ctrl" data-k="right">▶</button><button class="ctrl" data-k="act">E</button></div></div></section>
+<section class="intro ending hidden" id="ending"><div class="big">🎭🏆✨</div><h2>Афішу врятовано!</h2><p id="endtext">Ти допомогла театру!</p><div class="rewardgrid"><div class="rewardcard">🎟️ <strong>Бонус на квиток</strong><small>Можлива знижка — умови має затвердити театр.</small></div><div class="rewardcard">🥤 <strong>Частування у буфеті</strong><small>Напій або десерт — після погодження театром.</small></div><div class="rewardcard">🌟 <strong>Клуб глядачів</strong><small>Накопичуй бали за наступні пригоди.</small></div><div class="rewardcard">🎁 <strong>Сюрприз сезону</strong><small>Спеціальна пропозиція театру.</small></div></div><p class="note">Це макет бонусної програми. Реальні знижки, подарунки й правила використання має підтвердити адміністрація театру.</p><button class="btn" id="again">ЗІГРАТИ ЩЕ РАЗ</button></section>
+</main><footer>Житомирський академічний театр ім. І. Кочерги · Кожна пригода — вистава, у якій головна роль належить тобі.</footer>
+<div class="dialog hidden" id="dialog"><div class="dialogcard"><h2 id="dtitle"></h2><p id="dtext"></p><button class="btn" id="dok">Продовжити</button></div></div>
 <script>
-const canvas=document.getElementById('world'),ctx=canvas.getContext('2d');
-const rooms=[
-{name:'Фоє театру',quest:'Поговори із Суфлером і знайди загублений квиток.',npc:'Суфлер — кіт',line:'Мяу! Я не загубив квиток. Я просто поклав його в дуже секретне місце. Настільки секретне, що сам забув де! Пошукай біля червоного крісла.',item:'Срібний квиток',x:760,door:'До гримерки →',bg:0},
-{name:'Чарівна гримерка',quest:'Поговори з Левком і знайди чарівну пудру.',npc:'Левко — актор',line:'О, рятівнице! Я маю зіграти чарівника, але моя магія зникла разом із пудрою для сценічного гриму. Вона десь біля дзеркала. І не смійся з моїх вусів!',item:'Чарівна пудра',x:190,door:'За лаштунки →',bg:1},
-{name:'За лаштунками',quest:'Допоможи режисеру Оресту знайти золоту маску.',npc:'Пан Орест — режисер',line:'Тсс! За кулісами навіть пил має свою роль. Мені потрібна золота маска, щоб відкрити скриню з фінальним сценарієм. Кажуть, вона заховалась біля декорації місяця.',item:'Золота маска',x:770,door:'На велику сцену →',bg:2},
-{name:'Велика сцена',quest:'Знайди останню сторінку та поверни виставу до життя!',npc:'Марта — ти сама!',line:'Остання сторінка сценарію майже поруч! Зберися, детективко. Шукай сувій просто під центральним прожектором. Це твій зоряний вихід!',item:'Остання сторінка',x:490,door:'Фінал',bg:3}
+const C=document.getElementById('scene'),X=C.getContext('2d');let room=0,px=115,coins=0,stars=0,got=false,talked=false,keys={left:false,right:false},items=[],dialogAction=null;
+const levels=[
+{title:'Театральне фоє',npc:'Левко',kind:'boy',nx:420,ix:800,item:'Загублена афіша',task:'Знайди афішу біля червоного крісла.',say:'Марта, маємо термінову справу! Зникла головна афіша сезону. Я чув шелест паперу біля крісел. Перевір правий бік фоє!',bg:0},
+{title:'Гримерка зірок',npc:'Олена',kind:'actress',nx:700,ix:240,item:'Червона стрічка',task:'Допоможи Олені знайти стрічку для костюма.',say:'Без червоної стрічки мій сценічний образ не завершений! Поглянь біля столика з гримом. Там завжди ховаються дивні речі.',bg:1},
+{title:'За лаштунками',npc:'Пан Орест',kind:'director',nx:350,ix:780,item:'Золота печатка',task:'Знайди печатку, якою позначили таємний конверт.',say:'Чудова робота! Та афіша має секретну позначку. Печатка десь біля декорації місяця. Шукай уважно, юна детективко.',bg:2},
+{title:'Велика сцена',npc:'Левко',kind:'boy',nx:760,ix:500,item:'Останній фрагмент',task:'Знайди останній фрагмент і склади афішу.',say:'Ось ми й на сцені! Залишився останній фрагмент афіші. Він має бути просто під світлом прожектора. Це наш фінальний вихід!',bg:3}
 ];
-let room=0,player={x:100,y:410},npcTalked=false,itemGot=false,stars=0,masks=0,keys={left:false,right:false},finished=false;
-const floorY=445;
-function rounded(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
-function text(t,x,y,size,color='#fff'){ctx.font='bold '+size+'px Nunito';ctx.fillStyle=color;ctx.fillText(t,x,y)}
-function drawBackground(){
- const g=ctx.createLinearGradient(0,0,0,540);g.addColorStop(0,['#39203e','#362441','#1d2139','#251c39'][room]);g.addColorStop(1,['#6c3548','#573b4c','#302943','#60314a'][room]);ctx.fillStyle=g;ctx.fillRect(0,0,960,540);
- // walls and floor
- ctx.fillStyle=['#542b45','#584052','#322d46','#593047'][room];ctx.fillRect(0,0,960,440);
- for(let x=0;x<960;x+=80){ctx.strokeStyle='#f3c87922';ctx.lineWidth=2;ctx.strokeRect(x+8,25,64,380)}
- ctx.fillStyle=['#8a4c58','#8b6670','#51445b','#914b58'][room];ctx.fillRect(0,440,960,100);
- for(let x=0;x<960;x+=80){ctx.strokeStyle='#f6d18a33';ctx.beginPath();ctx.moveTo(x,440);ctx.lineTo(x-20,540);ctx.stroke()}
- if(room===0){ // lobby chandelier and chairs
-  ctx.strokeStyle='#f9d77a';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(480,0);ctx.lineTo(480,75);ctx.stroke();for(let i=-2;i<=2;i++){ctx.beginPath();ctx.arc(480+i*25,90,15,0,Math.PI*2);ctx.fillStyle='#ffdb82';ctx.fill()}
-  for(let x of [170,720]){rounded(x,310,100,95,14,'#9c394d');rounded(x+8,290,84,45,12,'#c35a62');}
-  rounded(405,120,150,105,8,'#c39a55');text('ОРФЕЙ',430,180,22,'#38203b');
- }else if(room===1){for(let x of [180,470,760]){rounded(x,100,120,190,12,'#d2a96f');rounded(x+9,110,102,170,8,'#9bd0d2');ctx.strokeStyle='#fff3d4';ctx.lineWidth=5;ctx.strokeRect(x+8,108,104,174)}for(let x of [120,390,660]){rounded(x,330,140,70,8,'#6e3b52');}}
- else if(room===2){ctx.strokeStyle='#e2b46c';ctx.lineWidth=8;for(let x of [100,300,660,860]){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,380);ctx.stroke()}for(let i=0;i<8;i++){ctx.fillStyle=i%2?'#7c2948':'#a73b50';ctx.beginPath();ctx.moveTo(i*120,0);ctx.lineTo(i*120+120,0);ctx.lineTo(i*120+80,380);ctx.lineTo(i*120+40,380);ctx.fill()}rounded(370,230,220,130,12,'#5d4c6d');text('МІСЯЦЬ',420,300,22,'#ffe5a4')}
- else {ctx.fillStyle='#a93650';ctx.fillRect(0,0,130,440);ctx.fillRect(830,0,130,440);ctx.fillStyle='#f7d77e';ctx.beginPath();ctx.moveTo(480,0);ctx.lineTo(340,440);ctx.lineTo(620,440);ctx.fill();ctx.globalAlpha=.3;ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(480,0);ctx.lineTo(400,440);ctx.lineTo(560,440);ctx.fill();ctx.globalAlpha=1;rounded(350,345,260,45,12,'#7e3148');}
- // decorative star dots
- for(let i=0;i<28;i++){ctx.fillStyle='#ffe5a0';ctx.globalAlpha=.2+(i%3)*.15;ctx.beginPath();ctx.arc((i*137+37)%960,(i*71+22)%300,2+(i%2),0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
+function rr(x,y,w,h,r,col){X.fillStyle=col;X.beginPath();X.roundRect(x,y,w,h,r);X.fill()}
+function line(x1,y1,x2,y2,col,w=2){X.strokeStyle=col;X.lineWidth=w;X.beginPath();X.moveTo(x1,y1);X.lineTo(x2,y2);X.stroke()}
+function ellipse(x,y,rx,ry,col){X.fillStyle=col;X.beginPath();X.ellipse(x,y,rx,ry,0,0,Math.PI*2);X.fill()}
+function label(t,x,y,size=15,col='#fff0d6'){X.font='900 '+size+'px Nunito';X.fillStyle=col;X.textAlign='center';X.fillText(t,x,y);X.textAlign='left'}
+function bg(){let g=X.createLinearGradient(0,0,0,562);let colors=[['#27151b','#673b3b'],['#33202c','#81535a'],['#211a27','#4a2938'],['#17131b','#63333c']][room];g.addColorStop(0,colors[0]);g.addColorStop(1,colors[1]);X.fillStyle=g;X.fillRect(0,0,1000,562);
+ // theatre wall panels
+ X.fillStyle='#180f12';X.fillRect(0,0,1000,440);for(let i=0;i<10;i++){let x=i*100+8;rr(x,30,84,385,4,'#4a2b31');rr(x+5,36,74,373,3,'#2b1a20');line(x+7,38,x+7,405,'#805044',2)}
+ if(room===0){ // foyer grand stairs
+  X.fillStyle='#4a171b';X.beginPath();X.moveTo(340,130);X.lineTo(660,130);X.lineTo(770,420);X.lineTo(230,420);X.fill();
+  for(let i=0;i<9;i++){let yy=160+i*28,ww=220+i*25;rr(500-ww/2,yy,ww,20,2,i%2?'#8b403b':'#a34c43')}
+  for(let x of [130,870]){rr(x-22,170,44,230,10,'#9a7048');ellipse(x,170,35,16,'#c99a5c');ellipse(x,145,18,30,'#f5cf8a')}
+  line(500,0,500,80,'#d9ae65',4);for(let i=-2;i<=2;i++)ellipse(500+i*24,95,15,19,'#f7d58a');rr(425,125,150,62,8,'#d0a76a');label('ТЕАТР',500,164,24,'#45272a');
+ }else if(room===1){for(let x of [170,430,690]){rr(x,70,150,210,12,'#caa16b');rr(x+9,79,132,192,7,'#5b3538');X.strokeStyle='#f3ce8a';X.lineWidth=5;X.strokeRect(x+9,79,132,192);ellipse(x+75,175,45,65,'#8c5c63');ellipse(x+75,170,28,43,'#e5b7a0');rr(x-5,315,160,45,8,'#684039');}rr(390,375,220,40,8,'#9b6c4c');
+ }else if(room===2){for(let x of [60,270,730,940]){line(x,0,x,430,'#d6ad6d',8)}for(let i=0;i<8;i++){X.fillStyle=i%2?'#702d3c':'#9d3d43';X.beginPath();X.moveTo(i*125,0);X.lineTo(i*125+125,0);X.lineTo(i*125+90,420);X.lineTo(i*125+35,420);X.fill()}ellipse(500,220,95,100,'#d6ad6d');ellipse(535,195,95,100,'#392338');rr(390,340,220,80,10,'#493344');label('ДЕКОРАЦІЇ',500,390,16);
+ }else{X.fillStyle='#8e2734';X.beginPath();X.moveTo(0,0);X.lineTo(175,0);X.lineTo(110,440);X.lineTo(0,440);X.fill();X.beginPath();X.moveTo(1000,0);X.lineTo(825,0);X.lineTo(890,440);X.lineTo(1000,440);X.fill();X.fillStyle='#f4d28a';X.globalAlpha=.22;X.beginPath();X.moveTo(500,0);X.lineTo(330,440);X.lineTo(670,440);X.fill();X.globalAlpha=1;for(let i=0;i<6;i++)ellipse(250+i*100,80,3,3,'#ffe3a0');rr(355,370,290,45,10,'#a33c42');}
+ // floor
+ X.fillStyle='#5b3034';X.fillRect(0,440,1000,122);X.fillStyle='#9c6256';X.fillRect(0,440,1000,5);for(let i=0;i<12;i++)line(i*90,445,i*90-30,562,'#a76b5d',2);
+ // warm dust motes
+ for(let i=0;i<32;i++){ellipse((i*173+31)%1000,(i*79+20)%420,1.7,1.7,'#d9b77a')}
 }
-function drawPerson(x,y,kind,label){
- // cartoon body, head, hair, face
- ctx.fillStyle='#0005';ctx.beginPath();ctx.ellipse(x,y+8,35,9,0,0,Math.PI*2);ctx.fill();
- ctx.fillStyle=kind==='cat'?'#26202d':kind==='actor'?'#3674a1':kind==='director'?'#6d438b':'#b04b64';ctx.beginPath();ctx.roundRect(x-24,y-65,48,64,13);ctx.fill();
- ctx.fillStyle=kind==='cat'?'#3b3445':'#f4c99f';ctx.beginPath();ctx.arc(x,y-84,kind==='cat'?25:24,0,Math.PI*2);ctx.fill();
- if(kind==='cat'){ctx.fillStyle='#3b3445';ctx.beginPath();ctx.moveTo(x-21,y-99);ctx.lineTo(x-27,y-126);ctx.lineTo(x-5,y-108);ctx.fill();ctx.beginPath();ctx.moveTo(x+21,y-99);ctx.lineTo(x+28,y-126);ctx.lineTo(x+5,y-108);ctx.fill();ctx.fillStyle='#f8d66e';ctx.fillRect(x-12,y-88,5,5);ctx.fillRect(x+7,y-88,5,5);ctx.fillStyle='#f39a9a';ctx.fillRect(x-3,y-78,6,4)}
- else{ctx.fillStyle=kind==='director'?'#d8d0dc':'#4a2935';ctx.beginPath();ctx.arc(x,y-96,25,Math.PI,Math.PI*2);ctx.fill();ctx.fillStyle='#34212c';ctx.fillRect(x-10,y-87,4,4);ctx.fillRect(x+7,y-87,4,4);ctx.strokeStyle='#9a4a4a';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y-78,7,.1,2.9);ctx.stroke();}
- rounded(x-35,y-145,70,22,9,'#1b1226cc');ctx.font='bold 13px Nunito';ctx.textAlign='center';ctx.fillStyle='#ffe2a0';ctx.fillText(label,x,y-129);ctx.textAlign='left';
-}
-function drawItem(x,y){ctx.save();ctx.translate(x,y);ctx.rotate(Math.sin(Date.now()/350)*.08);ctx.fillStyle='#ffd66f';ctx.shadowColor='#ffd66f';ctx.shadowBlur=18;ctx.beginPath();for(let i=0;i<10;i++){let a=-Math.PI/2+i*Math.PI/5,r=i%2?13:26;ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r)}ctx.closePath();ctx.fill();ctx.shadowBlur=0;ctx.restore()}
-function drawPlayer(){drawPerson(player.x, floorY,'hero','МАРТА');ctx.fillStyle='#ffe0a0';ctx.beginPath();ctx.arc(player.x+24,floorY-38,5,0,Math.PI*2);ctx.fill()}
-function render(){drawBackground();const npcX=room===0?430:room===1?500:room===2?340:750;drawPerson(npcX,floorY,room===0?'cat':room===1?'actor':room===2?'director':'hero',rooms[room].npc);if(!itemGot)drawItem(rooms[room].x,390);drawPlayer();
- if(itemGot){rounded(760,28,165,42,14,'#161020cc');text(room===3?'СЦЕНАРІЙ ЗНАЙДЕНО':'ШЛЯХ ВІДКРИТО',775,55,13,'#ffe09a')}
- // interaction prompts
- const dNpc=Math.abs(player.x-npcX),dItem=Math.abs(player.x-rooms[room].x);
- if((dNpc<90&&!npcTalked)||(dItem<65&&!itemGot)){rounded(370,470,220,42,16,'#171020dd');text('Натисни E для взаємодії',390,497,15,'#ffe5a0')}
- if(itemGot&&npcTalked){rounded(765,470,175,42,16,'#171020dd');text('→ Наступна кімната',780,497,13,'#ffe5a0')}
-}
-function updateHud() {document.getElementById('stars').textContent=stars;document.getElementById('masks').textContent=masks;document.getElementById('progress').textContent='Розділ '+(room+1)+' із 4';document.getElementById('roomname').textContent=rooms[room].name;document.getElementById('quest').innerHTML='<b>Завдання:</b> '+(itemGot?'Чудово! Відкрито шлях далі. Прямуй до правого краю сцени.':rooms[room].quest)}
-function popup(title,msg,button='Чудово!'){document.getElementById('dlgtitle').textContent=title;document.getElementById('dlgtext').textContent=msg;document.getElementById('dlgok').textContent=button;document.getElementById('dialog').classList.remove('hidden')}
-function interact(){if(document.getElementById('dialog').classList.contains('hidden')===false)return;const npcX=room===0?430:room===1?500:room===2?340:750;if(Math.abs(player.x-npcX)<88&&!npcTalked){npcTalked=true;popup(rooms[room].npc,rooms[room].line,'До справи!');render();return}if(Math.abs(player.x-rooms[room].x)<70&&!itemGot){itemGot=true;stars++;if(room===2)masks++;popup('Знайдено: '+rooms[room].item,'✨ '+rooms[room].item+' — твоя нагорода! Ти отримуєш театральну зірку. '+(room===2?'І ще одну золоту маску!':''),'Забрати нагороду');updateHud();render();return}if(itemGot&&npcTalked&&player.x>870){nextRoom()}}
-function nextRoom(){if(room===3){finish();return}room++;player.x=80;npcTalked=false;itemGot=false;updateHud();render();popup('Нова локація: '+rooms[room].name,'Ти відкрила нову частину театру! Шукай персонажа, слухай уважно та знаходь блискучу річ.','Досліджувати!')}
-function finish(){document.getElementById('game').classList.add('hidden');document.getElementById('ending').classList.remove('hidden');document.getElementById('endcopy').textContent='Ти пройшла театральну пригоду й отримала бонусні бали. Їх можна буде обміняти на пропозиції театру після підтвердження адміністрацією.';}
-function start(){room=0;player.x=100;stars=0;masks=0;npcTalked=false;itemGot=false;document.getElementById('welcome').classList.add('hidden');document.getElementById('ending').classList.add('hidden');document.getElementById('game').classList.remove('hidden');updateHud();render()}
-function tick(){if(!document.getElementById('game').classList.contains('hidden')&&document.getElementById('dialog').classList.contains('hidden')){if(keys.left)player.x=Math.max(35,player.x-4);if(keys.right)player.x=Math.min(925,player.x+4);if(player.x>900&&itemGot&&npcTalked)nextRoom();render()}requestAnimationFrame(tick)}
-document.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight',' ','e','E','a','A','d','D'].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A')keys.left=true;if(e.key==='ArrowRight'||e.key==='d'||e.key==='D')keys.right=true;if(e.key==='e'||e.key==='E'||e.key===' ')interact()});
-document.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A')keys.left=false;if(e.key==='ArrowRight'||e.key==='d'||e.key==='D')keys.right=false});
-document.querySelectorAll('.ctrl').forEach(b=>{const k=b.dataset.key;const down=e=>{e.preventDefault();if(k==='interact')interact();else keys[k]=true};const up=e=>{e.preventDefault();if(k!=='interact')keys[k]=false};b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);b.addEventListener('pointerleave',up);b.addEventListener('pointercancel',up)});
-document.getElementById('play').onclick=start;document.getElementById('replay').onclick=start;document.getElementById('dlgok').onclick=()=>{document.getElementById('dialog').classList.add('hidden');updateHud();render()};requestAnimationFrame(tick);
-</script>
-</body></html>
+function girl(x,y,scale=1){X.save();X.translate(x,y);X.scale(scale,scale);ellipse(0,2,33,8,'#140d12');
+ // scarf tails
+ X.fillStyle='#d92325';X.beginPath();X.moveTo(-14,-125);X.quadraticCurveTo(-85,-110,-80,-20);X.lineTo(-55,-27);X.lineTo(-38,-90);X.fill();X.beginPath();X.moveTo(17,-126);X.quadraticCurveTo(90,-110,78,-12);X.lineTo(56,-17);X.lineTo(44,-91);X.fill();
+ // legs and boots
+ rr(-20,-53,17,43,7,'#e5a18e');rr(5,-53,17,43,7,'#e5a18e');rr(-22,-25,20,27,7,'#2a1a20');rr(4,-25,22,27,7,'#2a1a20');ellipse(-11,0,18,10,'#261719');ellipse(16,0,18,10,'#261719');
+ // skirt
+ X.fillStyle='#211923';X.beginPath();X.moveTo(-28,-110);X.lineTo(27,-110);X.lineTo(47,-49);X.quadraticCurveTo(0,-36,-48,-49);X.fill();line(-37,-60,38,-60,'#55404b',3);
+ // body
+ rr(-28,-145,56,52,15,'#24232d');X.fillStyle='#eee4df';X.beginPath();X.moveTo(-13,-140);X.lineTo(0,-112);X.lineTo(14,-140);X.lineTo(0,-130);X.fill();rr(-32,-151,64,17,8,'#d51e23');
+ // arms
+ line(-25,-132,-43,-93,'#24232d',17);line(25,-132,43,-93,'#24232d',17);ellipse(-44,-90,9,9,'#efb49f');ellipse(44,-90,9,9,'#efb49f');
+ // hair back and head
+ X.fillStyle='#321b1b';X.beginPath();X.moveTo(-31,-188);X.quadraticCurveTo(-55,-245,0,-249);X.quadraticCurveTo(53,-244,38,-183);X.lineTo(40,-130);X.lineTo(22,-117);X.lineTo(20,-181);X.fill();
+ ellipse(0,-190,34,42,'#f3c0ac');
+ // bangs
+ X.fillStyle='#351d1d';X.beginPath();X.moveTo(-34,-204);X.quadraticCurveTo(-20,-251,28,-226);X.lineTo(7,-190);X.lineTo(-4,-211);X.lineTo(-22,-179);X.lineTo(-34,-185);X.fill();X.beginPath();X.moveTo(9,-218);X.quadraticCurveTo(52,-213,35,-157);X.lineTo(22,-157);X.lineTo(17,-190);X.fill();
+ // eyes, blush, smile
+ ellipse(-13,-190,7,10,'#581b25');ellipse(12,-190,7,10,'#581b25');ellipse(-11,-192,2.5,3,'#ff5554');ellipse(14,-192,2.5,3,'#ff5554');ellipse(-22,-176,6,3,'#ef8e91');ellipse(22,-176,6,3,'#ef8e91');X.strokeStyle='#9a4c52';X.lineWidth=2;X.beginPath();X.arc(0,-171,8,.2,2.8);X.stroke();
+ // red hair clips
+ rr(20,-218,8,21,2,'#e52b27');rr(29,-213,8,21,2,'#e52b27');X.restore()}
+function boy(x,y,scale=1){X.save();X.translate(x,y);X.scale(scale,scale);ellipse(0,2,35,8,'#140d12');
+ // coat cape
+ X.fillStyle='#201a21';X.beginPath();X.moveTo(-28,-150);X.lineTo(-48,-85);X.lineTo(-32,-35);X.lineTo(35,-35);X.lineTo(49,-90);X.lineTo(27,-150);X.fill();X.fillStyle='#a62d30';X.beginPath();X.moveTo(23,-145);X.lineTo(47,-87);X.lineTo(35,-45);X.lineTo(20,-61);X.fill();
+ // legs shoes
+ rr(-22,-57,18,50,6,'#29232a');rr(5,-57,18,50,6,'#29232a');ellipse(-13,-3,18,9,'#171317');ellipse(15,-3,18,9,'#171317');
+ // shirt and tie
+ X.fillStyle='#eee6dc';X.beginPath();X.moveTo(-14,-148);X.lineTo(0,-125);X.lineTo(14,-148);X.lineTo(8,-82);X.lineTo(-8,-82);X.fill();X.fillStyle='#d72c2d';X.beginPath();X.moveTo(-4,-128);X.lineTo(4,-128);X.lineTo(7,-91);X.lineTo(0,-83);X.lineTo(-7,-91);X.fill();
+ // head and hair
+ ellipse(0,-184,33,39,'#f0bda8');X.fillStyle='#291a1c';X.beginPath();X.moveTo(-34,-194);X.quadraticCurveTo(-40,-244,5,-237);X.quadraticCurveTo(43,-242,34,-187);X.lineTo(15,-203);X.lineTo(3,-182);X.lineTo(-8,-207);X.lineTo(-28,-180);X.fill();
+ ellipse(-12,-185,6,9,'#681d27');ellipse(12,-185,6,9,'#681d27');ellipse(-10,-187,2,3,'#ff5c53');ellipse(14,-187,2,3,'#ff5c53');X.strokeStyle='#934b4c';X.lineWidth=2;X.beginPath();X.arc(0,-168,7,.2,2.8);X.stroke();
+ // jacket lapels
+ X.fillStyle='#eee3d8';X.beginPath();X.moveTo(-24,-149);X.lineTo(-8,-124);X.lineTo(-17,-116);X.fill();X.beginPath();X.moveTo(24,-149);X.lineTo(8,-124);X.lineTo(17,-116);X.fill();X.restore()}
+function npc(){let L=levels[room];if(L.kind==='boy')boy(L.nx,445,.85);else if(L.kind==='director'){boy(L.nx,445,.9);label('ОРЕСТ',L.nx,285,13,'#ffe0a0')}else{girl(L.nx,445,.82);label('ОЛЕНА',L.nx,285,13,'#ffe0a0')}}
+function item(x,y){X.save();X.translate(x,y+Math.sin(Date.now()/260)*5);X.shadowColor='#ffd56f';X.shadowBlur=22;X.fillStyle='#f7d06f';X.beginPath();for(let i=0;i<10;i++){let a=-Math.PI/2+i*Math.PI/5,r=i%2?12:26;X.lineTo(Math.cos(a)*r,Math.sin(a)*r)}X.closePath();X.fill();X.shadowBlur=0;X.restore()}
+function draw(){bg();npc();if(!got)item(levels[room].ix,400);girl(px,445,.86);label('МАРТА',px,230,13,'#ffe4a1');if(got){rr(790,22,185,36,10,'#17100ee8');label('ЗАВДАННЯ ВИКОНАНО ✓',882,45,12,'#b6d59c')}if(Math.abs(px-levels[room].nx)<90&&!talked||Math.abs(px-levels[room].ix)<65&&!got){rr(370,492,260,42,12,'#100b0de8');label('Натисни E для взаємодії',500,519,15,'#ffe5b0')} }
+function hud(){document.getElementById('coins').textContent=coins;document.getElementById('stars').textContent=stars;document.getElementById('chapter').textContent='Розділ '+(room+1)+'/4';document.getElementById('room').textContent=levels[room].title;document.getElementById('task').innerHTML='<b>Завдання:</b> '+(got?'Чудово! Тепер переходь до наступної локації.':levels[room].task)}
+function pop(title,msg,cb){document.getElementById('dtitle').textContent=title;document.getElementById('dtext').textContent=msg;dialogAction=cb||null;document.getElementById('dialog').classList.remove('hidden')}
+function act(){if(!document.getElementById('dialog').classList.contains('hidden'))return;let L=levels[room];if(Math.abs(px-L.nx)<92&&!talked){talked=true;pop(L.npc,L.say);draw();return}if(Math.abs(px-L.ix)<70&&!got){got=true;coins+=25;stars++;items.push(L.item);hud();pop('Знайдено: '+L.item,'Ти отримуєш '+L.item+' та 25 театральних монет! Молодець!');draw();return}if(got&&talked&&px>900)next()}
+function next(){if(room===3){document.getElementById('game').classList.add('hidden');document.getElementById('ending').classList.remove('hidden');document.getElementById('endtext').textContent='Ти зібрала всі чотири підказки, допомогла героям і повернула афішу до театру. У тебе '+coins+' монет та '+stars+' зірки!';return}room++;px=80;got=false;talked=false;hud();draw();pop('Нова локація: '+levels[room].title,'Ти переходиш до наступної частини театру. Поговори з персонажем і знайди потрібний предмет!')}
+function start(){room=0;px=115;coins=0;stars=0;got=false;talked=false;items=[];document.getElementById('welcome').classList.add('hidden');document.getElementById('ending').classList.add('hidden');document.getElementById('game').classList.remove('hidden');hud();draw()}
+function shop(){pop('🎟️ Бонус-клуб театру','Твої монети: '+coins+'. У майбутньому тут можна буде обміняти бали на знижки на квитки, напої чи частування. Це поки макет: реальні пропозиції та ціни має затвердити театр.')}
+function inventory(){pop('🎒 Твій інвентар',items.length?items.join(' · '):'Поки що порожньо. Досліджуй театр і збирай предмети!')}
+document.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight',' ','e','E','a','A','d','D'].includes(e.key))e.preventDefault();if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a')keys.left=true;if(e.key==='ArrowRight'||e.key.toLowerCase()==='d')keys.right=true;if(e.key==='e'||e.key==='E'||e.key===' ')act()});
+document.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a')keys.left=false;if(e.key==='ArrowRight'||e.key.toLowerCase()==='d')keys.right=false});
+document.querySelectorAll('.ctrl').forEach(b=>{let k=b.dataset.k;let down=e=>{e.preventDefault();if(k==='act')act();else keys[k]=true},up=e=>{e.preventDefault();if(k!=='act')keys[k]=false};b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);b.addEventListener('pointerleave',up);b.addEventListener('pointercancel',up)});
+document.getElementById('dok').onclick=()=>{document.getElementById('dialog').classList.add('hidden');if(dialogAction)dialogAction();dialogAction=null;hud();draw()};
+document.getElementById('start').onclick=start;document.getElementById('again').onclick=start;document.getElementById('shop').onclick=shop;document.getElementById('inventory').onclick=inventory;
+function loop(){if(!document.getElementById('game').classList.contains('hidden')&&document.getElementById('dialog').classList.contains('hidden')){if(keys.left)px=Math.max(45,px-4);if(keys.right)px=Math.min(955,px+4);if(px>930&&got&&talked)next();draw()}requestAnimationFrame(loop)}requestAnimationFrame(loop);
+</script></body></html>
