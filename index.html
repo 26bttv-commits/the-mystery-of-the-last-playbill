@@ -16,7 +16,7 @@ main{width:min(1200px,96vw);margin:22px auto}.hero{text-align:center;padding:30p
 <div class="stage" id="stage"><svg class="backdrop" id="backdrop" viewBox="0 0 1000 562" preserveAspectRatio="xMidYMid slice"></svg><div class="stagecaption" id="caption">ЖИТОМИРСЬКИЙ ТЕАТР · ФОЄ</div>
 <svg class="sprite marta" id="marta" viewBox="0 0 150 280" aria-label="Марта"><use href="#martaArt"/></svg><svg class="sprite npc" id="npc" viewBox="0 0 150 280"><use id="npcuse" href="#levkoArt"/></svg><svg class="sprite cat hidden" id="cat" viewBox="0 0 150 140"><use href="#catArt"/></svg><button class="hotspot" id="hotspot">✦ Оглянути</button></div>
 <div class="dialogue"><div class="portrait"><svg viewBox="0 0 150 150" width="100%" height="100%"><use id="portraituse" href="#martaArt"/></svg></div><div><div class="sayname" id="sayname">Марта</div><div class="saytext" id="saytext">Треба з’ясувати, куди поділася афіша.</div><div class="choices" id="choices"></div></div></div>
-<div class="gamebottom"><div class="task" id="task"><b>Завдання:</b> поговори з Левком.</div><div class="controls"><button class="ctrl" data-key="left">◀</button><button class="ctrl" data-key="right">▶</button><button class="ctrl" id="action">E</button></div></div>
+<div class="gamebottom"><div><div class="task" id="task"><b>Завдання:</b> поговори з Левком.<div class="choices"><button class="choice" id="inventorybtn">🎒 Докази</button><button class="choice" id="clubbtn">🎟️ Бонус-клуб</button></div></div><div class="controls"><button class="ctrl" data-key="left">◀</button><button class="ctrl" data-key="right">▶</button><button class="ctrl" id="action">E</button></div></div>
 <div class="notice" id="notice">Підказка: жовті позначки на сцені — місця, з якими можна взаємодіяти.</div>
 <div class="panel hidden" id="inventory"><h3>🎒 Зібрані докази</h3><p id="items">Поки що порожньо.</p></div>
 <div class="panel hidden" id="club"><h3>🎟️ Театральний клуб</h3><p>За проходження квесту ти накопичуєш бали. У майбутньому театр зможе обмінювати їх на знижки на квитки, напої чи частування. Реальні пропозиції та правила використання має затвердити адміністрація театру.</p></div>
@@ -98,8 +98,6 @@ document.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight',' ','e','E'
 document.addEventListener('keyup',e=>{if(e.key==='ArrowLeft'||e.key.toLowerCase()==='a')keys.left=false;if(e.key==='ArrowRight'||e.key.toLowerCase()==='d')keys.right=false});
 document.querySelectorAll('[data-key]').forEach(b=>{let k=b.dataset.key;b.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true});['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>keys[k]=false))});
 $('action').onclick=interact;$('hotspot').onclick=()=>{x=chapters[room].objX;interact()};$('start').onclick=start;$('again').onclick=start;
-$('inventory').onclick=()=>{$('inventory').classList.toggle('hidden');$('club').classList.add('hidden')};$('club').onclick=()=>{};
-$('inventory').addEventListener('dblclick',()=>{$('club').classList.remove('hidden')});
-$('game').querySelector('.gamebar').insertAdjacentHTML('beforeend','<button class="btn alt" id="clubbtn">🎟️ Бонус-клуб</button>');$('clubbtn').onclick=()=>{$('club').classList.toggle('hidden');$('inventory').classList.add('hidden')};
+$('inventorybtn').onclick=()=>{$('inventory').classList.toggle('hidden');$('club').classList.add('hidden')};$('clubbtn').onclick=()=>{$('club').classList.toggle('hidden');$('inventory').classList.add('hidden')};
 requestAnimationFrame(tick);
 </script></body></html>
